@@ -8,6 +8,7 @@ import "../../test/shared/EIP2470.t.sol";
 import "../../src/BobToken.sol";
 import "../../src/proxy/EIP1967Proxy.sol";
 import "../../src/zkbob/ZkBobPool.sol";
+import "../../src/zkbob/ZkBobPoolERC20.sol";
 import "../../src/zkbob/manager/MutableOperatorManager.sol";
 import "../../src/zkbob/ZkBobDirectDepositQueue.sol";
 
@@ -43,7 +44,7 @@ contract DeployLocal is Script {
         EIP1967Proxy poolProxy = new EIP1967Proxy(tx.origin, mockImpl, "");
         EIP1967Proxy queueProxy = new EIP1967Proxy(tx.origin, mockImpl, "");
 
-        ZkBobPool poolImpl = new ZkBobPool(
+        ZkBobPoolERC20 poolImpl = new ZkBobPoolERC20(
             zkBobPoolId,
             address(bob),
             transferVerifier,
@@ -65,7 +66,7 @@ contract DeployLocal is Script {
             );
             poolProxy.upgradeToAndCall(address(poolImpl), initData);
         }
-        ZkBobPool pool = ZkBobPool(address(poolProxy));
+        ZkBobPoolERC20 pool = ZkBobPoolERC20(address(poolProxy));
 
         ZkBobDirectDepositQueue queueImpl = new ZkBobDirectDepositQueue(address(pool), address(bob));
         queueProxy.upgradeTo(address(queueImpl));
